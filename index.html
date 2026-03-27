@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PHC Connect — Smart Healthcare Monitoring</title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+
+<!-- ── LOGIN SCREEN ── -->
+<div id="loginScreen">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <div class="dot">🏥</div>
+      <div>
+        <div style="font-family:'DM Serif Display';font-size:20px">PHC Connect</div>
+        <div style="font-size:10px;color:var(--muted);letter-spacing:.1em">SMART HEALTHCARE MONITORING</div>
+      </div>
+    </div>
+    <p class="login-sub" style="margin-left:0;margin-top:6px;margin-bottom:28px">Connecting Primary Health Centers &amp; District Services</p>
+
+    <div class="field">
+      <label>Select Role</label>
+      <select id="roleSelect" onchange="updateLoginForm()">
+        <option value="doctor">🩺 Doctor</option>
+        <option value="phc_admin">🏥 PHC Admin</option>
+        <option value="ddhs_admin">🏛️ DDHS Admin</option>
+        <option value="community">👥 Community User</option>
+      </select>
+    </div>
+
+    <!-- Community: name only -->
+    <div class="field" id="communityNameField" style="display:none">
+      <label>Your Name</label>
+      <input type="text" id="communityName" placeholder="Enter your name" />
+    </div>
+
+    <!-- Staff: email + password -->
+    <div id="staffFields">
+      <div class="field" id="emailField">
+        <label>Email / ID</label>
+        <input type="text" id="loginEmail" placeholder="Your official email" />
+      </div>
+      <div class="field" id="passwordField">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full" onclick="doLogin()">Sign in →</button>
+    <div class="login-footer">
+      PHC Connect · All data is illustrative<br/>
+      <span style="color:var(--accent)">PHC Connect v2.4</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── PENDING APPROVAL SCREEN ── -->
+<div id="pendingScreen" style="display:none">
+  <div class="login-wrap" style="text-align:center">
+    <div style="font-size:52px;margin-bottom:16px">⏳</div>
+    <div style="font-family:'DM Serif Display';font-size:22px;margin-bottom:10px">Awaiting Approval</div>
+    <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:24px">
+      Your account registration has been received.<br/>
+      A <strong style="color:var(--accent)">DDHS Admin</strong> will review and approve your access.<br/>
+      You'll be able to sign in once approved.
+    </p>
+    <div class="alert-banner warn" style="text-align:left;margin-bottom:20px">
+      ⏰ <div><strong>Registered as:</strong> <span id="pendingEmail">—</span><br/>
+      <span style="font-size:12px;color:var(--muted)">Submitted at <span id="pendingTime">—</span></span></div>
+    </div>
+    <button class="btn btn-secondary btn-full" onclick="doLogout()">← Back to Login</button>
+  </div>
+</div>
+
+<!-- ── MAIN APP SHELL ── -->
+<div id="appShell">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="icon">🏥</div>
+      <div>
+        <div class="name">PHC Connect</div>
+        <div class="tag">District Health Grid</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar" id="sidebarAvatar">U</div>
+        <div>
+          <div class="user-name" id="sidebarName">User</div>
+          <div class="user-role" id="sidebarRole">Role</div>
+        </div>
+        <div class="logout-btn" onclick="doLogout()" title="Logout">⏻</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="pageTitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="clockDisplay">--:--:--</div>
+        <div class="alert-bell" onclick="showPage('alerts')">🔔<span class="alert-dot"></span></div>
+        <span id="roleBadge" class="badge badge-info">Role</span>
+      </div>
+    </div>
+    <div class="content" id="mainContent"></div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div id="toast">✅ <span id="toastMsg">Done</span></div>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-title" id="modalTitle">Modal</div>
+    <div id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
